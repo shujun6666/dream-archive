@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>无意识剧场｜AI 梦境复原社区 原型</title>
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <section class="auth-screen" id="auth" aria-labelledby="auth-title">
+    <div class="auth-bg" aria-hidden="true">
+      <span class="dream-light dl1"></span>
+      <span class="dream-light dl2"></span>
+      <span class="butterfly bf1"><i></i></span>
+      <span class="butterfly bf2"><i></i></span>
+      <span class="butterfly bf3"><i></i></span>
+      <span class="bubble auth-bubble ab1"></span>
+      <span class="bubble auth-bubble ab2"></span>
+      <span class="bubble auth-bubble ab3"></span>
+    </div>
+
+    <div class="auth-brand">
+      <span class="brand-mark"><img src="logo.png" alt=""></span>
+      <span>
+        <strong>无意识剧场</strong>
+        <small>AI 梦境复原社区</small>
+      </span>
+    </div>
+
+    <div class="auth-layout">
+      <section class="auth-copy">
+        <p class="eyebrow">欢迎进入梦境馆</p>
+        <h1 id="auth-title">今晚醒来之前，先给梦一个入口。</h1>
+        <p class="lead">登录后，你的私密梦境、已发布内容、收藏、梦单和 AI 对话记录都会归属到当前账号。每个账号拥有独立的梦境档案。</p>
+      </section>
+
+      <section class="auth-card">
+        <div class="auth-tabs">
+          <button class="active" data-auth-tab="login">登录</button>
+          <button data-auth-tab="register">注册</button>
+        </div>
+
+        <form class="auth-form active" data-auth-form="login" autocomplete="off">
+          <label>
+            <span>邮箱 / 手机号</span>
+            <input type="text" name="account" placeholder="请输入邮箱或手机号" autocomplete="off" autocorrect="off" spellcheck="false">
+          </label>
+          <label>
+            <span>密码</span>
+            <input type="password" name="password" placeholder="输入密码" autocomplete="new-password">
+          </label>
+          <button class="primary-button wide" type="submit">登录并进入</button>
+          <button class="secondary-button wide" type="button" data-guest-enter>先以访客体验</button>
+        </form>
+
+        <form class="auth-form" data-auth-form="register" autocomplete="off">
+          <label>
+            <span>昵称</span>
+            <input type="text" name="nickname" placeholder="设置昵称" autocomplete="off">
+          </label>
+          <label>
+            <span>邮箱 / 手机号</span>
+            <input type="text" name="account" placeholder="用于登录和找回账号" autocomplete="off" autocorrect="off" spellcheck="false">
+          </label>
+          <label>
+            <span>密码</span>
+            <input type="password" name="password" placeholder="至少 6 位">
+          </label>
+          <button class="primary-button wide" type="submit">创建账号</button>
+        </form>
+      </section>
+    </div>
+  </section>
+
+  <div class="shell app-shell">
+    <aside class="rail">
+      <a class="brand" href="#home" data-view-link="home" aria-label="无意识剧场首页">
+        <span class="brand-mark"><img src="logo.png" alt=""></span>
+        <span>
+          <strong>无意识剧场</strong>
+          <small>AI 梦境复原社区</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a class="nav-item active" href="#home" data-view-link="home"><span class="ico home"></span>梦境馆</a>
+        <a class="nav-item" href="#studio" data-view-link="studio"><span class="ico pen"></span>复原梦</a>
+        <a class="nav-item" href="#detail" data-view-link="detail"><span class="ico book"></span>梦境详情</a>
+        <a class="nav-item" href="#archive" data-view-link="archive"><span class="ico grid"></span>我的档案</a>
+      </nav>
+
+      <div class="rail-card">
+        <p class="eyebrow">今晚的入口</p>
+        <p>用几个碎片开始，AI 会慢慢追问，把梦整理成可以阅读的文本。</p>
+        <button class="ghost-button" data-view-link="studio">记录一个梦</button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div class="search">
+          <span class="ico search-ico"></span>
+          <input type="search" placeholder="搜索梦境、标签、梦单">
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" aria-label="通知" title="通知" data-action="notify"><span class="ico bell"></span></button>
+          <button class="user-chip" title="进入个人中心" data-view-link="archive">
+            <span class="avatar-dot"></span>
+            <span data-user-name>个人中心</span>
+          </button>
+          <button class="ghost-button compact" data-action="logout">退出</button>
+        </div>
+      </header>
+
+      <section class="view active" id="home" aria-labelledby="home-title">
+        <div class="hero">
+          <div class="hero-copy">
+          <p class="eyebrow">AI 梦境复原社区</p>
+          <h1 id="home-title">把快要消失的梦，复原成故事。</h1>
+          <p class="lead">输入几个醒来后还抓得住的画面、地点或情绪，让 AI 像采访者一样帮你找回细节，整理成可以收藏、发布和讨论的梦境文本。</p>
+          <p class="hero-note">首页精选展示 3 个梦境，更多内容通过横向滚动继续浏览。</p>
+            <div class="hero-actions">
+              <button class="primary-button" data-view-link="studio">开始复原</button>
+              <button class="secondary-button" data-view-link="detail">阅读示例</button>
+            </div>
+          </div>
+          <div class="bubble-scene" aria-hidden="true">
+            <span class="bubble b1"></span>
+            <span class="bubble b2"></span>
+            <span class="bubble b3"></span>
+            <span class="bubble b4"></span>
+            <span class="bubble b5"></span>
+            <span class="bubble b6"></span>
+            <span class="bubble b7"></span>
+            <span class="bubble b8"></span>
+            <span class="bubble b9"></span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">梦境馆</p>
+            <h2>正在被阅读的梦</h2>
+          </div>
+          <div class="segmented">
+            <button class="active" data-filter="推荐">推荐</button>
+            <button data-filter="最新">最新</button>
+            <button data-filter="热门">热门</button>
+          </div>
+        </div>
+
+        <div class="dream-grid" aria-label="精选梦境横向列表">
+          <article class="dream-card featured" data-open-detail>
+            <div class="card-meta"><span>追逐梦</span><span>8 分钟前</span></div>
+            <h3>负三层电梯里亮着红灯</h3>
+            <p>我一直按着开门键，但电梯却继续往地下走。广播里有人喊我的小学名字，声音像从水里传来。</p>
+            <div class="tags"><span>电梯</span><span>医院</span><span>迷路</span></div>
+            <div class="stats"><span>128 阅读</span><span>24 赞</span><span>9 评论</span></div>
+          </article>
+          <article class="dream-card" data-open-detail>
+            <div class="card-meta"><span>校园梦</span><span>今天</span></div>
+            <h3>考试开始前，教室变成海边</h3>
+            <p>桌面上全是潮水，试卷被泡得透明。老师说只要找到自己的座位，就算及格。</p>
+            <div class="tags"><span>考试</span><span>潮水</span><span>迟到</span></div>
+            <div class="stats"><span>76 阅读</span><span>18 赞</span><span>6 评论</span></div>
+          </article>
+          <article class="dream-card" data-open-detail>
+            <div class="card-meta"><span>亲人梦</span><span>昨天</span></div>
+            <h3>外婆在旧厨房里煮月亮</h3>
+            <p>锅里不是汤，是一轮很小的月亮。她说火候还不够，让我别急着醒。</p>
+            <div class="tags"><span>旧家</span><span>月亮</span><span>温柔</span></div>
+            <div class="stats"><span>203 阅读</span><span>41 赞</span><span>13 评论</span></div>
+          </article>
+          <article class="dream-card" data-open-detail>
+            <div class="card-meta"><span>奇幻梦</span><span>本周</span></div>
+            <h3>云层上有一座倒着的车站</h3>
+            <p>列车从天空深处开来，车票上写着我醒来的时间。检票员说错过这班车，就会回到同一个梦。</p>
+            <div class="tags"><span>云层</span><span>车站</span><span>循环</span></div>
+            <div class="stats"><span>188 阅读</span><span>33 赞</span><span>11 评论</span></div>
+          </article>
+        </div>
+
+        <div class="two-column">
+          <section class="panel">
+            <div class="section-head compact">
+              <h2>热门标签</h2>
+            </div>
+            <div class="tag-cloud">
+              <button data-tag="电梯">电梯</button><button data-tag="考试">考试</button><button data-tag="迷路">迷路</button><button data-tag="旧家">旧家</button><button data-tag="陌生人">陌生人</button><button data-tag="坠落">坠落</button><button data-tag="雨夜">雨夜</button><button data-tag="商场">商场</button>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="section-head compact">
+              <h2>精选梦单</h2>
+            </div>
+            <div class="list-row" data-action="dream-list">
+              <strong>像电影开头的梦</strong>
+              <span>32 个梦境</span>
+            </div>
+            <div class="list-row" data-action="dream-list">
+              <strong>关于学校和考试</strong>
+              <span>48 个梦境</span>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="studio" aria-labelledby="studio-title">
+        <div class="studio-layout">
+          <section class="studio-stage">
+            <button class="back-button" data-view-link="home"><span aria-hidden="true">←</span> 返回梦境馆</button>
+            <div class="studio-progress" aria-label="复原流程进度">
+              <span class="active" data-progress-step="1">1 梦境碎片</span>
+              <span data-progress-step="2">2 AI 追问</span>
+              <span data-progress-step="3">3 生成预览</span>
+            </div>
+            <div class="stage-title">
+              <p class="eyebrow">AI 梦境复原</p>
+              <h1 id="studio-title" data-stage-heading>先写下还记得的碎片</h1>
+              <p data-stage-copy>从一个片段开始，先记录醒来后还抓得住的画面、地点、人物或情绪。</p>
+            </div>
+
+            <section class="composer studio-step active" data-studio-step="1">
+              <div class="layer-label">第一层 · 梦境碎片</div>
+              <textarea id="dreamInput" placeholder="比如：电梯、负数楼层、医院、红色灯、找不到出口"></textarea>
+              <div class="input-tools">
+                <button class="tool active" data-style="忠实还原">忠实还原</button>
+                <button class="tool" data-style="文学增强">文学增强</button>
+                <button class="tool" data-style="意识流">意识流</button>
+                <button class="tool" data-style="恐怖短篇">恐怖短篇</button>
+              </div>
+              <button class="primary-button wide" id="generateBtn">生成追问</button>
+            </section>
+
+            <section class="dialogue studio-step" data-studio-step="2">
+              <div class="layer-label">第二层 · AI 追问</div>
+              <div class="chat-line assistant">
+                <span>AI</span>
+                <p>这个梦最开始发生在哪里？它像现实中的某个地方，还是更像混合出来的空间？</p>
+              </div>
+              <div class="chat-line user">
+                <span>你</span>
+                <p>像医院，又像商场地下层。我记得墙很白，但灯是红的。</p>
+              </div>
+              <div class="chat-line assistant">
+                <span>AI</span>
+                <p>梦里有没有出现你认识的人？或者某个声音、广播、文字提示？</p>
+              </div>
+              <div class="answer-bar">
+                <input type="text" placeholder="继续补充梦里的细节">
+                <button class="icon-button" aria-label="发送" data-action="send"><span class="ico send"></span></button>
+              </div>
+              <div class="step-actions">
+                <button class="secondary-button" data-studio-prev>上一步</button>
+                <button class="primary-button" data-studio-next>确认补充，生成预览</button>
+              </div>
+            </section>
+
+            <aside class="result-preview studio-step" data-studio-step="3">
+              <div class="preview-card">
+                <div class="layer-label">第三层 · 生成预览</div>
+                <h2>负三层没有出口</h2>
+                <p>我站在医院一样洁白的地下商场里，电梯门合上时，楼层数字开始从 B1 往更深处倒退。</p>
+                <div class="tags"><span>电梯</span><span>医院</span><span>红灯</span></div>
+                <div class="preview-actions">
+                  <button class="secondary-button" data-studio-prev>继续补充</button>
+                  <button class="secondary-button" data-view-link="archive" data-toast="已保存到私密档案">保存私密</button>
+                  <button class="primary-button" data-view-link="home" data-toast="已发布到梦境馆">发布到梦境馆</button>
+                </div>
+              </div>
+            </aside>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="detail" aria-labelledby="detail-title">
+        <article class="reader">
+          <div class="reader-main">
+            <p class="eyebrow">梦境详情</p>
+            <h1 id="detail-title">负三层电梯里亮着红灯</h1>
+            <div class="byline">匿名发布 · 追逐梦 · 今天 06:42</div>
+            <div class="reader-actions">
+              <button class="icon-text" data-action="like"><span class="ico heart"></span><span class="action-label">点赞 24</span></button>
+              <button class="icon-text" data-action="favorite"><span class="ico bookmark"></span><span class="action-label">收藏</span></button>
+              <button class="icon-text" data-action="add-list"><span class="ico list"></span><span class="action-label">加入梦单</span></button>
+            </div>
+            <div class="prose">
+              <p>我梦见自己站在一部很窄的电梯里，墙面像医院走廊一样白，白得让人分不清方向。楼层按钮没有数字，只有一排红色的小灯。</p>
+              <p>电梯一直往下。我记得屏幕上先是 B1，然后是 B0，接着变成 -1、-2、-3。到负三层的时候，广播里突然有人叫我的小学名字。</p>
+              <p>门打开后，外面像商场，又像地下停车场。所有店铺都关着，卷帘门后面传来拖椅子的声音。我想回到电梯里，却发现电梯门已经变成了一面镜子。</p>
+            </div>
+            <section class="comments">
+              <h2>评论</h2>
+              <div class="comment-box">这个梦有一种“熟悉的地方突然失效”的感觉。</div>
+              <div class="comment-box">负数楼层这个细节太像梦里才会出现的逻辑了。</div>
+            </section>
+          </div>
+          <aside class="reader-side">
+            <section class="panel">
+              <p class="eyebrow">AI 整理说明</p>
+              <p>根据用户提供的地点、灯光、楼层变化和被呼唤的记忆线索整理，保留了梦境跳跃感。</p>
+            </section>
+            <section class="panel">
+              <p class="eyebrow">标签</p>
+              <div class="tags large"><span>电梯</span><span>医院</span><span>红灯</span><span>迷路</span></div>
+            </section>
+            <section class="panel">
+              <p class="eyebrow">相似梦境</p>
+              <div class="list-row" data-open-detail>
+                <strong>商场地下层没有尽头</strong>
+                <span>相似度 86%</span>
+              </div>
+              <div class="list-row" data-open-detail>
+                <strong>按钮缺失的电梯</strong>
+                <span>相似度 79%</span>
+              </div>
+            </section>
+          </aside>
+        </article>
+      </section>
+
+      <section class="view" id="archive" aria-labelledby="archive-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">我的梦境档案</p>
+            <h1 id="archive-title">醒来后留下来的东西</h1>
+          </div>
+          <button class="primary-button" data-view-link="studio">记录一个梦</button>
+        </div>
+
+        <div class="archive-grid">
+          <section class="panel stat-panel">
+            <span>本月记录</span>
+            <strong>12</strong>
+          </section>
+          <section class="panel stat-panel">
+            <span>已发布</span>
+            <strong>5</strong>
+          </section>
+          <section class="panel stat-panel">
+            <span>私密保存</span>
+            <strong>23</strong>
+          </section>
+        </div>
+
+        <section class="panel table-panel">
+          <div class="section-head compact">
+            <h2>最近梦境</h2>
+            <div class="segmented">
+              <button class="active" data-filter="全部">全部</button>
+              <button data-filter="私密">私密</button>
+              <button data-filter="已发布">已发布</button>
+            </div>
+          </div>
+          <div class="dream-table">
+            <div class="table-row head"><span>标题</span><span>状态</span><span>分类</span><span>互动</span></div>
+            <div class="table-row" data-open-detail><span>负三层电梯里亮着红灯</span><span>已发布</span><span>追逐梦</span><span>24 赞 / 9 评论</span></div>
+            <div class="table-row" data-open-detail><span>外婆在旧厨房里煮月亮</span><span>私密</span><span>亲人梦</span><span>-</span></div>
+            <div class="table-row" data-open-detail><span>考试开始前，教室变成海边</span><span>草稿</span><span>校园梦</span><span>-</span></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <nav class="mobile-tabs" aria-label="移动端导航">
+    <a class="active" href="#home" data-view-link="home">梦境馆</a>
+    <a href="#studio" data-view-link="studio">复原</a>
+    <a href="#detail" data-view-link="detail">详情</a>
+    <a href="#archive" data-view-link="archive">我的</a>
+  </nav>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="prototype.js"></script>
+</body>
+</html>

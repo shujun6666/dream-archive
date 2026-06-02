@@ -1,4 +1,6 @@
 # 无意识剧场
+<img width="1512" height="859" alt="截屏2026-06-02 22 17 49" src="https://github.com/user-attachments/assets/aab795e6-f42f-4d4b-b539-95e76f1b74a5" />
+<img width="1511" height="857" alt="截屏2026-06-02 22 18 52" src="https://github.com/user-attachments/assets/cc1bd0d0-479b-4db1-aba6-2297c114d611" />
 
 无意识剧场是一个 AI 梦境复原社区原型。用户可以输入醒来后还记得的梦境碎片，通过分步追问生成标题、摘要和标签，并在梦境馆中浏览、点赞、收藏、评论或保存到个人档案。
 
